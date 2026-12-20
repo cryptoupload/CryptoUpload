@@ -23,19 +23,19 @@ RWTt1I9t8dl/wTIsTZ/5C67P1M+ovIJbJfS1drkJRVnbYXplgUPLRQvb
 ```
 
 To check a file by hand with [minisign](https://jedisct1.github.io/minisign/), download it with
-its `.sig` (the one with the version in its name; the examples use 0.1.0-beta.3), then on Linux:
+its `.sig` (the one with the version in its name; the examples use 0.1.0-beta.4), then on Linux:
 
 ```bash
-base64 -d CryptoUpload_0.1.0-beta.3_amd64.deb.sig > file.minisig
+base64 -d CryptoUpload_0.1.0-beta.4_amd64.deb.sig > file.minisig
 minisign -V -P RWTt1I9t8dl/wTIsTZ/5C67P1M+ovIJbJfS1drkJRVnbYXplgUPLRQvb \
-  -m CryptoUpload_0.1.0-beta.3_amd64.deb -x file.minisig
+  -m CryptoUpload_0.1.0-beta.4_amd64.deb -x file.minisig
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-[IO.File]::WriteAllBytes("$PWD\file.minisig", [Convert]::FromBase64String((Get-Content CryptoUpload_0.1.0-beta.3_x64-setup.exe.sig)))
-minisign -V -P RWTt1I9t8dl/wTIsTZ/5C67P1M+ovIJbJfS1drkJRVnbYXplgUPLRQvb -m CryptoUpload_0.1.0-beta.3_x64-setup.exe -x file.minisig
+[IO.File]::WriteAllBytes("$PWD\file.minisig", [Convert]::FromBase64String((Get-Content CryptoUpload_0.1.0-beta.4_x64-setup.exe.sig)))
+minisign -V -P RWTt1I9t8dl/wTIsTZ/5C67P1M+ovIJbJfS1drkJRVnbYXplgUPLRQvb -m CryptoUpload_0.1.0-beta.4_x64-setup.exe -x file.minisig
 ```
 
 `Signature and comment signature verified` means the file is exactly the one the project

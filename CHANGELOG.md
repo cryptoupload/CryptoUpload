@@ -4,7 +4,20 @@ All changes that matter to users are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) — versioning:
 [Semantic Versioning](https://semver.org/).
 
-## [0.1.0-beta.3] - 2026-12-20
+## [0.1.0-beta.4]
+
+### Added
+
+- **Linux AppImage updates with less to download**: the `.AppImage` now carries update information
+  and the release has a matching `.zsync` file, so tools such as AppImageUpdate fetch only the parts
+  that changed instead of the whole file.
+
+### Changed
+
+- **README**: a clearer comparison with other kinds of tools, answers to questions about trust, and
+  a note that CryptoUpload is not a cryptocurrency.
+
+## [0.1.0-beta.3]
 
 ### Changed
 

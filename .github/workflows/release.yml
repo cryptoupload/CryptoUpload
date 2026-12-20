@@ -22,6 +22,7 @@ jobs:
             files: |
               app/target/release/bundle/deb/CryptoUpload_*_amd64.deb
               app/target/release/bundle/appimage/CryptoUpload_*_amd64.AppImage
+              app/target/release/bundle/appimage/CryptoUpload_*_amd64.AppImage.zsync
           - os: windows-latest
             bundles: nsis
             artifact: bundles-windows
@@ -110,13 +111,17 @@ jobs:
           rm -f squashfs-root/usr/lib/libwayland-*.so*
           if ls squashfs-root/usr/lib/libwayland-* >/dev/null 2>&1; then echo "::error::libwayland still bundled"; exit 1; fi
           chmod -R a+rX squashfs-root
-          rm "$image"
+          rm -f "$image" "$image.zsync"
+          export LDAI_UPDATE_INFORMATION="gh-releases-zsync|cryptoupload|CryptoUpload|latest|CryptoUpload_*_amd64.AppImage.zsync"
           ARCH=x86_64 LDAI_OUTPUT="$image" "$tool" --appimage-extract-and-run --appdir squashfs-root
           rm -rf squashfs-root
           "./$image" --appimage-extract >/dev/null
           if ls squashfs-root/usr/lib/libwayland-* >/dev/null 2>&1; then echo "::error::repacked AppImage still bundles libwayland"; exit 1; fi
           rm -rf squashfs-root
-          ls -l "$image"
+          [ "$("./$image" --appimage-updateinformation)" = "$LDAI_UPDATE_INFORMATION" ] || { echo "::error::update information missing from the AppImage"; exit 1; }
+          [ -s "$image.zsync" ] || { echo "::error::$image.zsync was not generated"; exit 1; }
+          grep -q "^URL: $image\$" "$image.zsync" || { echo "::error::$image.zsync does not point to $image"; exit 1; }
+          ls -l "$image" "$image.zsync"
 
       - name: Collect the installers
         shell: bash
@@ -227,6 +232,7 @@ jobs:
           VERSION="${TAG#v}"
           BASE_URL="https://github.com/cryptoupload/CryptoUpload/releases/download/${TAG}"
           cd out
+          [ -s "CryptoUpload_${VERSION}_amd64.AppImage.zsync" ] || { echo "::error::missing the .zsync file"; exit 1; }
 
           sha256sum "CryptoUpload_${VERSION}_x64-setup.exe" "CryptoUpload_${VERSION}_amd64.deb" "CryptoUpload_${VERSION}_amd64.AppImage" > SHA256SUMS.txt
           cat SHA256SUMS.txt
@@ -278,7 +284,7 @@ jobs:
 
           You need only one file. The others are not installers: each \`.sig\` and \`SHA256SUMS.txt\` let
           you check that a download is genuine ([SECURITY.md](https://github.com/cryptoupload/CryptoUpload/blob/main/SECURITY.md#check-a-download)),
-          \`latest.json\` is read by the app to find updates, and "Source code" is the program's source.
+          \`latest.json\` is read by the app to find updates, \`.zsync\` lets AppImageUpdate download only what changed, and "Source code" is the program's source.
 
           > ⚠️ **Windows SmartScreen:** the beta installer has no paid code-signing certificate yet, so Windows warns on
           > first launch — click "More info → Run anyway". Every file is still signed with the project's own key (the \`.sig\` files).
@@ -295,5 +301,5 @@ jobs:
           gh release upload "$TAG" --clobber \
             CryptoUpload_*_x64-setup.exe CryptoUpload_*_x64-setup.exe.sig \
             CryptoUpload_*_amd64.deb CryptoUpload_*_amd64.deb.sig \
-            CryptoUpload_*_amd64.AppImage CryptoUpload_*_amd64.AppImage.sig \
+            CryptoUpload_*_amd64.AppImage CryptoUpload_*_amd64.AppImage.sig CryptoUpload_*_amd64.AppImage.zsync \
             SHA256SUMS.txt latest.json
