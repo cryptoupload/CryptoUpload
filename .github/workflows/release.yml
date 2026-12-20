@@ -109,6 +109,7 @@ jobs:
           "./$image" --appimage-extract >/dev/null
           rm -f squashfs-root/usr/lib/libwayland-*.so*
           if ls squashfs-root/usr/lib/libwayland-* >/dev/null 2>&1; then echo "::error::libwayland still bundled"; exit 1; fi
+          chmod -R a+rX squashfs-root
           rm "$image"
           ARCH=x86_64 LDAI_OUTPUT="$image" "$tool" --appimage-extract-and-run --appdir squashfs-root
           rm -rf squashfs-root
