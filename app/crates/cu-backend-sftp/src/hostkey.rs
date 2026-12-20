@@ -19,8 +19,15 @@ impl russh::client::Handler for Handler {
 
     fn check_server_key(
         &mut self,
-        server_public_key: &russh::keys::ssh_key::PublicKey,
+        server_public_key: &russh::keys::PublicKeyOrCertificate,
     ) -> impl std::future::Future<Output = Result<bool, Self::Error>> + Send {
+        let russh::keys::PublicKeyOrCertificate::PublicKey {
+            key: server_public_key,
+            ..
+        } = server_public_key
+        else {
+            return std::future::ready(Ok(false));
+        };
         let info = HostKeyInfo {
             key_type: server_public_key.algorithm().to_string(),
             fingerprint: server_public_key.fingerprint(HashAlg::Sha256).to_string(),

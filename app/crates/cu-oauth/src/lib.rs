@@ -267,7 +267,7 @@ pub async fn refresh_access_token(
     })
 }
 
-const CALLBACK_TIMEOUT: Duration = Duration::from_secs(15 * 60);
+const CALLBACK_TIMEOUT: Duration = Duration::from_mins(15);
 
 const CONNECTION_READ_TIMEOUT: Duration = Duration::from_secs(10);
 

@@ -32,9 +32,9 @@ cu-sentinel = { path = "../cu-sentinel", version = "0.0.0" }
 cu-sync = { path = "../cu-sync", version = "0.0.0" }
 cu-vfs = { path = "../cu-vfs", version = "0.0.0" }
 data-encoding = { version = "=2.11.1", default-features = false, features = ["alloc"] }
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 region = "=3.0.2"
-serde_json = "=1.0.151"
+serde_json = "=1.0.157"
 tokio = { version = "=1.53.3", default-features = false, features = ["fs", "io-util", "rt", "rt-multi-thread"] }
 zeroize = { version = "1", default-features = false, features = ["alloc"] }
 

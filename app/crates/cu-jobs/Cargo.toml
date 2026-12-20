@@ -16,7 +16,7 @@ async-trait = "=0.1.92"
 chrono = { version = "=0.4.45", default-features = false, features = ["clock", "std"] }
 fs4 = { version = "=1.1.0", default-features = false, features = ["sync"] }
 notify = { version = "=8.2.0", default-features = false, features = ["macos_fsevent"] }
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = { version = "=1.0.151" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157" }
 tokio = { version = "=1.53.3", default-features = false, features = ["macros", "rt", "signal", "sync", "time"] }
 

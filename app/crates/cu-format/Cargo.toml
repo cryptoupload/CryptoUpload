@@ -14,8 +14,8 @@ workspace = true
 cu-msg = { path = "../cu-msg", version = "0.0.0" }
 cu-crypto = { path = "../cu-crypto", version = "0.0.0" }
 data-encoding = { version = "=2.11.1", default-features = false, features = ["alloc"] }
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = { version = "=1.0.151" }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157" }
 unicode-normalization = { version = "=0.1.25", default-features = false }
 zeroize = { version = "1", default-features = false, features = ["alloc"] }
 

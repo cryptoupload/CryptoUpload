@@ -13,7 +13,7 @@ workspace = true
 [dependencies]
 async-trait = "=0.1.92"
 cu-backend = { path = "../cu-backend", version = "0.0.0" }
-russh = { version = "=0.62.7", default-features = false, features = ["aws-lc-rs", "flate2"] }
+russh = { version = "=0.65.4", default-features = false, features = ["aws-lc-rs", "flate2"] }
 russh-sftp = "=2.4.0"
 tokio = { version = "=1.53.3", default-features = false, features = ["net", "io-util", "rt", "sync", "time"] }
 

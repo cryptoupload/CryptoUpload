@@ -80,7 +80,7 @@ impl TokenSource {
             }
         }
         let token = refreshed.access_token;
-        let expires_at = Instant::now() + refreshed.expires_in.unwrap_or(Duration::from_secs(1800));
+        let expires_at = Instant::now() + refreshed.expires_in.unwrap_or(Duration::from_mins(30));
         *self.cached.lock().await = Some((token.clone(), expires_at));
         Ok(token)
     }

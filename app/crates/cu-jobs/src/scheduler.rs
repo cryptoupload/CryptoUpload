@@ -13,14 +13,14 @@ use crate::job::{JobError, JobRunner, JobSpec, window_allows};
 use crate::status::{JobStatus, Outcome, StatusStore};
 use crate::watcher::{self, DirWatcher};
 
-pub const CORRECTNESS_INTERVAL: Duration = Duration::from_secs(6 * 3600);
+pub const CORRECTNESS_INTERVAL: Duration = Duration::from_hours(6);
 
 const WATCHER_DEBOUNCE: Duration = Duration::from_secs(5);
 
 const WATCHER_COOLDOWN: Duration = Duration::from_secs(60);
 
 const BACKOFF_BASE: Duration = Duration::from_secs(60);
-const BACKOFF_CAP: Duration = Duration::from_secs(30 * 60);
+const BACKOFF_CAP: Duration = Duration::from_mins(30);
 
 fn now_ms() -> i64 {
     SystemTime::now()

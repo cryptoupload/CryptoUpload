@@ -4,7 +4,7 @@ All changes that matter to users are recorded here.
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) — versioning:
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0-beta.3] - 2026-12-20
 
 ### Changed
 
@@ -12,6 +12,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) — versioning:
   *Testing* status, Google ends the connection after 7 days and you would have to connect again
   every week. If you set up Google Drive before, publish the app and connect again once.
 - **README**: screenshots, a direct download link and answers to common questions.
+- **Release page**: it now has a table of downloads per system and a `SHA256SUMS.txt` file to check
+  a download against.
+- **Building from source** needs Rust 1.91.1 or later.
+
+### Security
+
+- Dependency updates for published advisories: russh 0.65.4 (SFTP), aws-sdk-s3 1.137.0 (with
+  aws-smithy-json 0.62.7, RUSTSEC-2026-0661: a malicious S3 endpoint could crash the app with
+  deeply nested JSON), rusqlite
+  0.41.1 (bundled SQLite), url 2.5.9, cookie 0.18.4, serde_with 3.21.0, pageant 0.2.5, lru 0.16.4,
+  p521 0.14.1, curve25519-dalek 5.1.0, rustix 1.1.6, secmem-proc 0.3.9; window build tools moved to
+  SvelteKit 3 and Vite 8. X25519 key agreement still uses curve25519-dalek 4.1.3: RUSTSEC-2026-0620
+  affects only its AVX-512 backend, which 4.x enables only on nightly Rust, and release builds use stable.
 
 ## [0.1.0-beta.2]
 

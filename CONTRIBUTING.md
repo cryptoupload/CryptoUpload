@@ -97,7 +97,7 @@ cargo run -p xtask -- check-windows   # needs the x86_64-pc-windows-gnu target a
 (cd apps/desktop && npm ci && npm run check)
 ```
 
-The CI also builds the workspace with the oldest supported Rust (1.89) and, on a pull request,
+The CI also builds the workspace with the oldest supported Rust (1.91.1) and, on a pull request,
 checks that every commit has its `Signed-off-by` line.
 
 ## Translations

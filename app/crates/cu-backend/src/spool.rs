@@ -3,7 +3,7 @@
 use std::path::Path;
 use std::time::{Duration, SystemTime};
 
-pub const STALE_SPOOL_AGE: Duration = Duration::from_secs(24 * 60 * 60);
+pub const STALE_SPOOL_AGE: Duration = Duration::from_hours(24);
 
 #[must_use]
 pub fn sweep_stale(dir: &Path, prefix: &str, suffix: &str, max_age: Duration) -> usize {

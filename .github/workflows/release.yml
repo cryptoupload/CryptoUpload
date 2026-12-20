@@ -227,7 +227,7 @@ jobs:
           BASE_URL="https://github.com/cryptoupload/CryptoUpload/releases/download/${TAG}"
           cd out
 
-          sha256sum CryptoUpload*.exe CryptoUpload*.deb CryptoUpload*.AppImage > SHA256SUMS.txt
+          sha256sum "CryptoUpload_${VERSION}_x64-setup.exe" "CryptoUpload_${VERSION}_amd64.deb" "CryptoUpload_${VERSION}_amd64.AppImage" > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
           jq -n \

@@ -76,6 +76,8 @@ rclone serve webdav --addr 127.0.0.1:8098 --user testuser --pass testpass /tmp/w
 
 ## Google Drive
 
+Google Drive needs a project of your own in Google Cloud, a one-time setup described below.
+
 Register a free "Desktop app" OAuth client once:
 
 1. Open [console.cloud.google.com](https://console.cloud.google.com) and create a project.

@@ -43,7 +43,7 @@ free and open source
 ## What you get
 
 - **Seven kinds of storage.** S3 and compatibles (AWS, MinIO, Backblaze B2, Wasabi), SFTP, WebDAV
-  (Nextcloud, ownCloud), Google Drive, Dropbox, OneDrive, or a plain local folder or disk.
+  (Nextcloud, ownCloud), Google Drive, Dropbox (experimental), OneDrive (experimental), or a plain local folder or disk.
   [How to connect each one](docs/PROVIDERS.md).
 - **Automatic backup and manual upload.** Keep folders backed up on a schedule, or drop in a single
   file. Scheduled backups keep running from the notification area after you close the window.
@@ -93,8 +93,9 @@ free and open source
 
 1. Open CryptoUpload; a guided first run explains each step.
 2. Create a vault in a local folder or disk, on a NAS (SFTP or WebDAV) or in an S3 bucket, and
-   choose a password. Google Drive, Dropbox and OneDrive first need a free app key from your own
-   account, a one-time step: [guide](docs/PROVIDERS.md).
+   choose a password. Google Drive, Dropbox (experimental) and OneDrive (experimental) first need a free app key from
+   your own account, a one-time step; Google Drive needs a project of your own in Google Cloud:
+   [guide](docs/PROVIDERS.md).
 3. Write the 24-word recovery phrase on paper and confirm it.
 4. Drop files into the vault, or choose a folder to back up automatically.
 
@@ -166,7 +167,7 @@ cd CryptoUpload/app/apps/desktop
 npm ci && npx tauri build
 ```
 
-Rust stable and Node.js are required. On Linux the build also needs these system packages:
+Rust 1.91.1 or later and Node.js are required. On Linux the build also needs these system packages:
 `libwebkit2gtk-4.1-dev libjavascriptcoregtk-4.1-dev libsoup-3.0-dev libgtk-3-dev librsvg2-dev
 libayatana-appindicator3-dev pkg-config libudev-dev`.
 

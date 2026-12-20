@@ -103,7 +103,7 @@ impl DropboxBackend {
             &self.config.refresh_token,
         )
         .await?;
-        let expires_at = Instant::now() + expires_in.unwrap_or(Duration::from_secs(1800));
+        let expires_at = Instant::now() + expires_in.unwrap_or(Duration::from_mins(30));
         *self.access_token.lock().await = Some((token.clone(), expires_at));
         Ok(token)
     }
