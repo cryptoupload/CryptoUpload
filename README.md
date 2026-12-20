@@ -8,6 +8,9 @@ an encrypted drive you can open and as an automatic backup with a version histor
 only ever stores scrambled data. There is no CryptoUpload server, no account to create and no
 telemetry.
 
+*Not a cryptocurrency:* "crypto" here means encryption. CryptoUpload is an encrypted drive and backup
+for the cloud you already use, for Windows and Linux.
+
 [![Latest release](https://img.shields.io/github/v/release/cryptoupload/CryptoUpload?include_prereleases&label=download)](https://github.com/cryptoupload/CryptoUpload/releases/latest)
 [![Licence: GPLv3](https://img.shields.io/badge/licence-GPLv3-blue)](LICENSE)
 ![Platforms: Windows and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-informational)
@@ -50,7 +53,7 @@ free and open source
   Interrupted uploads resume instead of starting again.
 - **A drive you can open.** Mount the vault as a disk and work on your documents directly; files
   are decrypted on the fly, even from a vault that lives only in the cloud.
-- **History and undo.** Earlier versions of every backed-up file, restore to a point in time, a
+- **History and undo.** Earlier versions of every backed-up file, bring one back file by file, a
   recycle bin, and conflicts that keep both copies instead of guessing which one wins.
 - **Limits the damage of ransomware and tampering.** Mass changes are flagged before a backup
   spreads them, S3 Object Lock can make backups undeletable for a period you choose, and an old
@@ -121,6 +124,33 @@ our own. A vault created with the private profile adds padding and decoys that o
 reads.
 
 **Is it really free?** Yes, under the GPLv3, with no paid tier and no account.
+
+**Can I trust it with my files?** Not on its own yet. There is no independent security audit, and
+this is a public beta: keep a second copy of anything you can't afford to lose and don't make it the
+only protection for serious secrets. What you can check today: the code is open, the vault uses an
+open format and public algorithms rather than home-made cryptography, the installers are built in
+public and signed, and the known problems are listed below and in the changelog. Details:
+[SECURITY.md](SECURITY.md).
+
+**Why not another tool?** If one of them already does what you need, use it: see
+[How it compares](#how-it-compares).
+
+## How it compares
+
+Other approaches are older and more widely used than this project, and for some jobs they are the
+better choice. Tools are described by kind, not by name; check each product's own pages before you
+decide.
+
+| If you need | Pick | Why |
+|---|---|---|
+| Encrypt a folder that your provider's sync app already carries, on any device including phones | A vault app that works on top of the sync folder | It needs no keys or API setup and runs on more platforms than CryptoUpload |
+| Scheduled, deduplicated backups on a headless server | A dedicated server backup tool | CryptoUpload's backups need the program running and it has no deduplication |
+| Encrypted storage with phone apps, links and support, and you are happy to pay and move there | A cloud service with built-in end-to-end encryption | No setup; but it is its cloud, under its account |
+| An encrypted drive **and** a versioned backup in one app, straight to storage you already own (S3, SFTP, WebDAV, NAS, disk), no sync app in between, no account, open format | CryptoUpload | This is what it is built for |
+
+Where CryptoUpload is behind: no independent audit, a young project from one developer, no macOS or
+phone app, an installer that Windows does not yet recognise as signed by a known publisher, Dropbox
+and OneDrive still experimental. See [Known limitations](#known-limitations).
 
 ## Why you can check it instead of trusting it
 
